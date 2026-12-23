@@ -34,3 +34,27 @@ footer a{color:var(--navy);margin:0 8px}
 .grid{grid-template-columns:1fr}
 .hero h1{font-size:30px}
 }
+
+/* ---- Movimiento sutil (aparición al bajar) ---- */
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js-reveal .reveal.visible{opacity:1;transform:none}
+.card{transition:box-shadow .25s ease,transform .25s ease,border-color .25s ease}
+.card:hover{box-shadow:0 8px 22px rgba(31,77,46,.12);border-color:#cfd8c4}
+.btn{transition:background .2s ease,transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){
+.js-reveal .reveal{opacity:1;transform:none;transition:none}
+.card,.btn{transition:none}
+.btn:hover{transform:none}
+}
+
+/* ---- Botón flotante de WhatsApp ---- */
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-btn{display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .2s ease,background .2s ease}
+.wa-btn:hover{background:#17391f;transform:scale(1.06)}
+.wa-btn svg{width:30px;height:30px;fill:#fff}
+.wa-bubble{position:relative;max-width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 30px 12px 14px;font-size:14px;line-height:1.4;color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.15);opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.wa-bubble.show{opacity:1;transform:none}
+.wa-bubble[hidden]{display:none}
+.wa-close{position:absolute;top:4px;right:6px;border:0;background:none;font-size:20px;line-height:1;color:#777;cursor:pointer;padding:4px}
+@media (prefers-reduced-motion:reduce){.wa-btn,.wa-bubble{transition:none}}
